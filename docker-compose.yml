@@ -1,0 +1,16 @@
+services:
+  spark-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      APP_ICEBERG_WAREHOUSE: /warehouse
+    volumes:
+      - iceberg-data:/warehouse
+    restart: "no"
+
+volumes:
+  iceberg-data:
+  
